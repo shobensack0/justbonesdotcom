@@ -9,7 +9,7 @@
 //  Each string in a `body` list is its own paragraph.
 // ============================================================================
 
-const BANDCAMP = "https://justbones.bandcamp.com";
+const BANDCAMP = "https://test.bandcamp.com";
 
 export default {
   // Which folder in /themes renders the site. Override with ?theme=<name>.

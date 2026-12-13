@@ -195,19 +195,20 @@ function renderSpotify(s) {
 function renderYoutube(s) {
   const videos = (s.videos ?? []).map((v) => ({ ...v, id: youtubeId(v.url) })).filter((v) => v.id);
   if (!videos.length) return note(s.emptyMessage || "Videos coming soon.");
+  // One video per row at full page width; a direct link underneath in case
+  // the embed is blocked (privacy extensions, school/work networks).
   return `
     ${paragraphs(s.body)}
-    <div class="${videos.length > 1 ? "rs-cols-2" : ""}">
-      ${videos.map((v) => `
-        <div class="rs-panel">
-          ${v.title ? `<h3 class="rs-panel__title">${esc(v.title)}</h3>` : ""}
-          <div class="jb-video">
-            <iframe title="${esc(v.title || "YouTube video")}" src="https://www.youtube-nocookie.com/embed/${v.id}" loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-        </div>`).join("")}
-    </div>`;
+    ${videos.map((v) => `
+      <div class="rs-panel">
+        ${v.title ? `<h3 class="rs-panel__title">${esc(v.title)}</h3>` : ""}
+        <div class="jb-video">
+          <iframe title="${esc(v.title || "YouTube video")}" src="https://www.youtube.com/embed/${v.id}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="rs-font-1"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      </div>`).join("")}`;
 }
 
 function renderShows(s) {
