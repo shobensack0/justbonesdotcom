@@ -120,7 +120,9 @@ function navbar(config, pageId) {
     const target = config.pages[item.page];
     if (!target) return "";
     const current = item.page === pageId ? ` aria-current="page"` : "";
-    return `<a href="${esc(target.file)}"${current}>${esc(item.label)}</a>`;
+    // "./" is the site root, so the address bar shows /  instead of /index.html
+    const href = target.file === "index.html" ? "./" : target.file;
+    return `<a href="${esc(href)}"${current}>${esc(item.label)}</a>`;
   });
   return `<nav class="rs-navbar" aria-label="Site">${items.join("")}</nav>`;
 }
