@@ -138,6 +138,7 @@ function footer(config, opts, look) {
         <p>${contact.links.map((l) =>
           `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" | ")}</p>` : ""}
       ${config.footer?.copyright ? `<p>${esc(config.footer.copyright)}</p>` : ""}
+      ${hitCounter(opts.hitCounter)}
       ${opts.showShuffle ? `
         <p class="rs-font-1">today's look: <strong>${esc(look)}</strong>
           <button type="button" class="rs-btn rs-btn--small" data-shuffle>shuffle</button></p>` : ""}
@@ -148,6 +149,17 @@ function footer(config, opts, look) {
       </div>
       <p><a class="rs-top" href="#top">^ Top</a></p>
     </footer>`;
+}
+
+// Retrostrap's odometer in "static" mode: shows a fixed number, counts nothing.
+function hitCounter(counter) {
+  if (!counter) return "";
+  const value = Math.max(0, Number(counter.value) || 0);
+  const digits = Math.min(12, Math.max(1, Number(counter.digits) || 6));
+  return `
+    <p>${counter.label ? `<span class="rs-counter__label">${esc(counter.label)}</span> ` : ""}
+      <span data-rs-widgets="hit-counter" data-rs-hit-counter-mode="static"
+        data-rs-hit-counter-value="${value}" data-rs-hit-counter-digits="${digits}"></span></p>`;
 }
 
 // -------------------------------------------------------------- sections ----

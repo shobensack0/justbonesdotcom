@@ -68,6 +68,9 @@ export default {
       marquee: "new EP out now ~ thanks for stopping by",
       // Show the "today's look: ___ [shuffle]" line in the footer
       showShuffle: true,
+      // Retro hit counter in the footer. It's a fixed number, not a real count.
+      // Set to null to hide it.
+      hitCounter: { value: 666, digits: 6, label: "You are visitor number" },
     },
   },
 
