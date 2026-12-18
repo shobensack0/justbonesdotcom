@@ -318,9 +318,9 @@ function renderSignup(s, config, i) {
       data-thanks="${esc(s.thanks || "")}">
       <div class="rs-form-table">
         <label for="${id("name")}">Name</label>
-        <input class="rs-input" id="${id("name")}" name="name" autocomplete="name">
+        <input class="rs-input" id="${id("name")}" name="${esc(s.nameField || "name")}" autocomplete="name">
         <label for="${id("email")}">Your email</label>
-        <input class="rs-input" id="${id("email")}" name="email" type="email" required autocomplete="email">
+        <input class="rs-input" id="${id("email")}" name="${esc(s.emailField || "email")}" type="email" required autocomplete="email">
         <div class="rs-form-table__full">
           <button class="rs-btn rs-btn--primary" type="submit">${esc(s.button || "Sign up")}</button>
         </div>
@@ -343,7 +343,9 @@ function wireContactForm(form, config) {
     const endpoint = form.dataset.endpoint;
 
     if (!endpoint) {
-      const from = data.get("name") ? `${data.get("name")} <${data.get("email")}>` : data.get("email");
+      const email = form.querySelector("input[type=email]").value;
+      const name = form.querySelector("input[autocomplete=name]")?.value;
+      const from = name ? `${name} <${email}>` : email;
       const subject = signup ? "Mailing list signup" : `Website message from ${data.get("name")}`;
       const body = signup
         ? `Please add me to the ${config.band?.name ?? ""} mailing list:\n\n${from}`
@@ -359,6 +361,9 @@ function wireContactForm(form, config) {
     try {
       const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(res.status);
+      // Some services (e.g. Kit) answer 200 with { status: "failed" } on errors
+      const reply = await res.json().catch(() => null);
+      if (reply?.status && reply.status !== "success") throw new Error(reply.status);
       form.reset();
       show("info", esc(form.dataset.thanks || (signup ? "Thanks for signing up!" : "Thanks! Your message was sent.")));
     } catch {

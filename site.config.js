@@ -101,11 +101,15 @@ export default {
       title: "Mailing List",
       body: ["Be the first to know when we put out music or play a show."],
       button: "Sign me up!",
-      // Where signups go. "" = the visitor's email app opens a signup email to
-      // contact.email (a demo; you collect addresses from your inbox). Paste a
-      // form/newsletter service's endpoint URL here to collect them there.
-      formEndpoint: "",
-      thanks: "Thanks! You're on the list.",
+      // Where signups go: your Kit form (Kit > Grow > Landing Pages & Forms).
+      // "" = demo mode: the visitor's email app opens a signup email to
+      // contact.email instead.
+      formEndpoint: "https://app.kit.com/forms/10351202/subscriptions",
+      // Field names Kit expects (other services may want "email" and "name")
+      emailField: "email_address",
+      nameField: "fields[first_name]",
+      // Shown after signing up. Kit emails new signups a link to confirm first.
+      thanks: "Almost done! Check your email and click the link to confirm.",
     },
   },
 
