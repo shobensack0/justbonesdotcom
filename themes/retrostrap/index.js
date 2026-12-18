@@ -157,7 +157,7 @@ function footer(config, opts, look) {
           <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>` : ""}
       ${contact.links?.length ? `
         <p>${contact.links.map((l) =>
-          `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${l.icon
+          `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="me noopener">${l.icon
             ? `<img class="jb-link-icon" src="${esc(l.icon)}" alt="" width="16" height="16">` : ""}${esc(l.label)}</a>`).join(" | ")}</p>` : ""}
       ${config.footer?.copyright ? `<p>${esc(config.footer.copyright)}</p>` : ""}
       ${hitCounter(opts.hitCounter)}

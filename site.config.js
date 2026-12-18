@@ -9,13 +9,12 @@
 //  Each string in a `body` list is its own paragraph.
 // ============================================================================
 
-// The band name, used in the footer, About text, and link-preview description.
-const BAND_NAME = "just bones";
-
-// The big header text and the browser tab title.
-const SITE_TITLE = "JUST BONES OFFICIAL WEB PAGE";
-
-const BANDCAMP = "https://justbonez.bandcamp.com";
+// Band name, title, email, socials, and SEO settings live in site.json (one place
+// for both the site and search engines). These values come from there.
+const site = await fetch(new URL("./site.json", import.meta.url)).then((r) => r.json());
+const BAND_NAME = site.bandName;
+const SITE_TITLE = site.siteTitle;
+const BANDCAMP = site.bandcamp;
 
 export default {
   // Which folder in /themes renders the site. Override with ?theme=<name>.
@@ -26,13 +25,6 @@ export default {
     headline: SITE_TITLE, // big text at the top of every page
     tagline: "", // optional line under the headline ("" = hidden)
     logo: "assets/images/logo.svg",
-    favicon: "assets/icons/bone.svg",
-  },
-
-  // Browser tab title and link-preview description
-  meta: {
-    title: SITE_TITLE,
-    description: `Official website of ${BAND_NAME}.`,
   },
 
   // Options for each theme. Themes ignore options that aren't theirs.
@@ -99,7 +91,6 @@ export default {
   pages: {
     home: {
       file: "index.html",
-      title: "Home",
       sections: [
         {
           type: "feature",
@@ -122,7 +113,6 @@ export default {
 
     music: {
       file: "music.html",
-      title: "Music",
       sections: [
         {
           type: "spotify",
@@ -148,7 +138,6 @@ export default {
 
     live: {
       file: "live.html",
-      title: "Live",
       sections: [
         {
           type: "shows",
@@ -165,7 +154,6 @@ export default {
 
     contact: {
       file: "contact.html",
-      title: "Contact",
       sections: [
         {
           type: "contact-form",
@@ -182,16 +170,10 @@ export default {
     },
   },
 
-  // Shown in the footer on every page (and used by the contact form).
-  // `icon` is optional: a small image shown before the link (16x16 works best).
+  // Footer email + social links, and the contact form's address. Edit them in site.json.
   contact: {
-    email: "contact@justbonez.com",
-    links: [
-      { label: "Bandcamp", url: BANDCAMP, icon: "assets/icons/bandcamp.svg" },
-      { label: "Instagram", url: "https://www.instagram.com/just.bones.rulez", icon: "assets/icons/instagram.svg" },
-      { label: "TikTok", url: "https://www.tiktok.com/@just.bones.rulez", icon: "assets/icons/tiktok.svg" },
-      { label: "YouTube", url: "https://www.youtube.com/@just_bones_rulez", icon: "assets/icons/youtube.svg" },
-    ],
+    email: site.email,
+    links: site.socials,
   },
 
   footer: {

@@ -1,6 +1,7 @@
-// Theme-agnostic bootstrap: applies site-wide metadata from the config, then
-// hands rendering off to the selected theme in /themes/<name>/index.js.
-// Every theme exports `render(rootElement, config, pageId)`.
+// Theme-agnostic bootstrap: hands rendering off to the selected theme in
+// /themes/<name>/index.js. Every theme exports `render(rootElement, config, pageId)`.
+// The page <title>, description, and link-preview tags are written into each
+// HTML file by update-seo.ps1 (crawlers don't run JavaScript), so not set here.
 
 import config from "../site.config.js";
 
@@ -9,14 +10,6 @@ const themeName = params.get("theme") || config.theme;
 const pageId = document.body.dataset.page || "home";
 const page = config.pages[pageId];
 const root = document.getElementById("root");
-
-const siteTitle = config.meta?.title || config.band.name;
-document.title = page && pageId !== "home" ? `${page.title} · ${siteTitle}` : siteTitle;
-document.querySelector('meta[name="description"]')
-  .setAttribute("content", config.meta?.description || "");
-if (config.band.favicon) {
-  document.querySelector('link[rel="icon"]').setAttribute("href", config.band.favicon);
-}
 
 try {
   if (!page) throw new Error(`No page "${pageId}" in site.config.js`);

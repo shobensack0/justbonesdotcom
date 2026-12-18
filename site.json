@@ -1,0 +1,32 @@
+{
+  "_readme": "Band identity, links, and SEO. The site reads this file, and update-seo.ps1 copies it into each page's <head>, sitemap.xml, and robots.txt. After editing, run: powershell -ExecutionPolicy Bypass -File update-seo.ps1",
+
+  "bandName": "just bones",
+  "siteTitle": "JUST BONES OFFICIAL WEB PAGE",
+  "siteUrl": "https://justbonez.com",
+  "description": "Official website of just bones.",
+
+  "_shareImage": "Picture shown in link previews (texts, Discord, Facebook, etc.)",
+  "shareImage": "assets/images/justbones_ep_cover-600.jpg",
+  "shareImageAlt": "just bones 1 EP cover art",
+  "favicon": "assets/icons/bone.svg",
+
+  "email": "contact@justbonez.com",
+  "bandcamp": "https://justbonez.bandcamp.com",
+
+  "_socials": "Shown in the footer and listed to search engines as the band's official profiles. icon is optional.",
+  "socials": [
+    { "label": "Bandcamp", "url": "https://justbonez.bandcamp.com", "icon": "assets/icons/bandcamp.svg" },
+    { "label": "Instagram", "url": "https://www.instagram.com/just.bones.rulez", "icon": "assets/icons/instagram.svg" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@just.bones.rulez", "icon": "assets/icons/tiktok.svg" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@just_bones_rulez", "icon": "assets/icons/youtube.svg" }
+  ],
+
+  "_pages": "Each page file and its browser-tab title (shown as \"Music · <siteTitle>\"). Blank title = just the siteTitle.",
+  "pages": [
+    { "file": "index.html", "title": "" },
+    { "file": "music.html", "title": "Music" },
+    { "file": "live.html", "title": "Live" },
+    { "file": "contact.html", "title": "Contact" }
+  ]
+}
