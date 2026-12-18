@@ -145,6 +145,7 @@ function navbar(config, pageId) {
     const href = target.file === "index.html" ? "./" : target.file;
     return `<a href="${esc(href)}"${current}>${esc(item.label)}</a>`;
   });
+  if (!items.some(Boolean)) return "";
   return `<nav class="rs-navbar" aria-label="Site">${items.join("")}</nav>`;
 }
 
@@ -193,6 +194,8 @@ const RENDERERS = {
   youtube: renderYoutube,
   shows: renderShows,
   "contact-form": renderContactForm,
+  construction: renderConstruction,
+  signup: renderSignup,
 };
 
 function renderText(s) {
@@ -214,6 +217,21 @@ function renderFeature(s) {
       ${s.text ? `<p>${rich(s.text)}</p>` : ""}
       ${paragraphs(s.body)}
       ${s.button ? `<p><a class="rs-btn rs-btn--large rs-btn--primary" href="${href}"${ext}>${esc(s.button)}</a></p>` : ""}
+    </div>`;
+}
+
+// The under-construction page: a picture, some text, and a button per social link.
+function renderConstruction(s, config) {
+  const links = s.showSocials ? config.contact?.links ?? [] : [];
+  return `
+    <div class="rs-panel rs-center">
+      ${(s.images ?? []).map((img) =>
+        `<img class="jb-construction-image" src="${esc(img.src)}" alt="${esc(img.alt || "")}">`).join("")}
+      ${paragraphs(s.body)}
+      ${links.length ? `
+        <p class="jb-social-buttons">${links.map((l) =>
+          `<a class="rs-btn rs-btn--large" href="${esc(safeUrl(l.url))}" target="_blank" rel="me noopener">${l.icon
+            ? `<img class="jb-link-icon" src="${esc(l.icon)}" alt="" width="16" height="16">` : ""}${esc(l.label)}</a>`).join(" ")}</p>` : ""}
     </div>`;
 }
 
@@ -291,12 +309,33 @@ function renderContactForm(s, config, i) {
     </form>`;
 }
 
+// Mailing-list signup: same look and sending as the contact form.
+function renderSignup(s, config, i) {
+  const id = (name) => `su${i}-${name}`;
+  return `
+    ${paragraphs(s.body)}
+    <form class="rs-panel" data-contact="signup" data-endpoint="${esc(s.formEndpoint || "")}"
+      data-thanks="${esc(s.thanks || "")}">
+      <div class="rs-form-table">
+        <label for="${id("name")}">Name</label>
+        <input class="rs-input" id="${id("name")}" name="name" autocomplete="name">
+        <label for="${id("email")}">Your email</label>
+        <input class="rs-input" id="${id("email")}" name="email" type="email" required autocomplete="email">
+        <div class="rs-form-table__full">
+          <button class="rs-btn rs-btn--primary" type="submit">${esc(s.button || "Sign up")}</button>
+        </div>
+      </div>
+      <div data-status role="status" aria-live="polite"></div>
+    </form>`;
+}
+
 // Static sites can't send mail, so either POST to a form service (if an
 // endpoint is configured) or hand the message to the visitor's email app.
 function wireContactForm(form, config) {
   const status = form.querySelector("[data-status]");
   const to = config.contact?.email || "";
   const show = (kind, html) => { status.innerHTML = `<p class="rs-alert rs-alert--${kind}">${html}</p>`; };
+  const signup = form.dataset.contact === "signup";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -304,10 +343,13 @@ function wireContactForm(form, config) {
     const endpoint = form.dataset.endpoint;
 
     if (!endpoint) {
-      const subject = `Website message from ${data.get("name")}`;
-      const body = `${data.get("message")}\n\n${data.get("name")} <${data.get("email")}>`;
+      const from = data.get("name") ? `${data.get("name")} <${data.get("email")}>` : data.get("email");
+      const subject = signup ? "Mailing list signup" : `Website message from ${data.get("name")}`;
+      const body = signup
+        ? `Please add me to the ${config.band?.name ?? ""} mailing list:\n\n${from}`
+        : `${data.get("message")}\n\n${from}`;
       location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      show("info", `Your email app should open with the message ready to send. If it doesn't, write to
+      show("info", `Your email app should open with the ${signup ? "signup" : "message"} ready to send. If it doesn't, write to
         <a href="mailto:${esc(to)}">${esc(to)}</a>.`);
       return;
     }
@@ -318,7 +360,7 @@ function wireContactForm(form, config) {
       const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      show("info", "Thanks! Your message was sent.");
+      show("info", esc(form.dataset.thanks || (signup ? "Thanks for signing up!" : "Thanks! Your message was sent.")));
     } catch {
       show("error", `Sorry, that didn't go through. You can email us at <a href="mailto:${esc(to)}">${esc(to)}</a>.`);
     } finally {

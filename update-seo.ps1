@@ -38,11 +38,13 @@ foreach ($page in $site.pages) {
   $dot = [char]0x00B7  # middle dot; written as a code because PowerShell 5.1 misreads non-ASCII in scripts
   $title = if ($page.title) { "$($page.title) $dot $($site.siteTitle)" } else { $site.siteTitle }
   $url = PageUrl $page.file
+  # Under construction: every page shows the home page, so point search engines there.
+  if ($site.underConstruction -eq $true -and -not $page.noindex) { $url = "$base/"; $title = $site.siteTitle }
 
   $tags = @(
     "<title>$(Enc $title)</title>"
     "<meta name=`"description`" content=`"$(Enc $site.description)`">"
-    "<link rel=`"canonical`" href=`"$(Enc $url)`">"
+    $(if ($page.noindex) { "<meta name=`"robots`" content=`"noindex`">" } else { "<link rel=`"canonical`" href=`"$(Enc $url)`">" })
     "<link rel=`"icon`" href=`"$(Enc $site.favicon)`">"
     "<meta property=`"og:type`" content=`"website`">"
     "<meta property=`"og:site_name`" content=`"$(Enc $site.bandName)`">"
@@ -69,7 +71,8 @@ foreach ($page in $site.pages) {
 
 # sitemap.xml + robots.txt help search engines find every page.
 $today = (Get-Date).ToString('yyyy-MM-dd')
-$urls = $site.pages | ForEach-Object { "  <url><loc>$(Enc (PageUrl $_.file))</loc><lastmod>$today</lastmod></url>" }
+$listed = if ($site.underConstruction -eq $true) { @($site.pages | Where-Object { $_.file -eq 'index.html' }) } else { $site.pages }
+$urls = $listed | Where-Object { -not $_.noindex } | ForEach-Object { "  <url><loc>$(Enc (PageUrl $_.file))</loc><lastmod>$today</lastmod></url>" }
 $sitemap = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`r`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`r`n" +
            ($urls -join "`r`n") + "`r`n</urlset>`r`n"
 [IO.File]::WriteAllText((Join-Path $root 'sitemap.xml'), $sitemap, $utf8)

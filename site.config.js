@@ -75,6 +75,40 @@ export default {
     },
   },
 
+  // The under-construction page. Turn it on/off with "underConstruction" in
+  // site.json. While on, every page shows this instead (no nav), and the
+  // other pages send visitors to the home page.
+  underConstruction: {
+    on: site.underConstruction === true,
+    title: "Under Construction",
+    // Shown top to bottom, at their own size (shrunk to fit small screens)
+    images: [
+      { src: "assets/images/construct.gif", alt: "Sorry - under construction" },
+      { src: "assets/images/construct2.gif", alt: "Under construction" },
+    ],
+    body: [
+      `**${BAND_NAME}** is a three piece rock band from philly.`,
+      "find us online:",
+    ],
+    // Shows a big button for each link in site.json "socials"
+    showSocials: true,
+    // Replaces the scrolling text under the header ("" to hide)
+    marquee: "under construction ~ check back soon ~ thanks for stopping by",
+
+    // Mailing-list signup under the construction section. on: false hides it.
+    signup: {
+      on: true,
+      title: "Mailing List",
+      body: ["Be the first to know when we put out music or play a show."],
+      button: "Sign me up!",
+      // Where signups go. "" = the visitor's email app opens a signup email to
+      // contact.email (a demo; you collect addresses from your inbox). Paste a
+      // form/newsletter service's endpoint URL here to collect them there.
+      formEndpoint: "",
+      thanks: "Thanks! You're on the list.",
+    },
+  },
+
   // Top navigation, in order. `page` links to one of the pages below;
   // `url` links somewhere else (opens in a new tab).
   nav: [
@@ -165,6 +199,22 @@ export default {
           // sign up for a form service (e.g. formspree.io) and paste its
           // endpoint URL here.
           formEndpoint: "",
+        },
+      ],
+    },
+
+    // 404 page: GitHub Pages shows it for any address that doesn't exist.
+    notfound: {
+      file: "404.html",
+      sections: [
+        {
+          type: "feature",
+          title: "404: Page Not Found",
+          image: "assets/images/construct2.gif",
+          imageAlt: "Under construction",
+          text: "This page has been picked clean. Nothing left but bones.",
+          button: "Take me home",
+          url: "./",
         },
       ],
     },

@@ -7,9 +7,29 @@ import config from "../site.config.js";
 
 const params = new URLSearchParams(location.search);
 const themeName = params.get("theme") || config.theme;
-const pageId = document.body.dataset.page || "home";
-const page = config.pages[pageId];
+let pageId = document.body.dataset.page || "home";
 const root = document.getElementById("root");
+
+// Under construction: the home page shows the construction page, other pages
+// send visitors there, and the 404 page stays (without the nav).
+const uc = config.underConstruction;
+if (uc?.on) {
+  if (pageId !== "home" && pageId !== "notfound") {
+    location.replace("./");
+    await new Promise(() => {}); // stop here while the browser navigates
+  }
+  config.nav = [];
+  if (pageId === "home") {
+    pageId = "construction";
+    const sections = [{ ...uc, type: "construction" }];
+    if (uc.signup?.on) sections.push({ ...uc.signup, type: "signup" });
+    config.pages.construction = { file: "index.html", sections };
+  }
+  for (const opts of Object.values(config.themes ?? {})) {
+    if (uc.marquee !== undefined) opts.marquee = uc.marquee;
+  }
+}
+const page = config.pages[pageId];
 
 try {
   if (!page) throw new Error(`No page "${pageId}" in site.config.js`);

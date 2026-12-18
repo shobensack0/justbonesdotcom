@@ -4,11 +4,14 @@
   "bandName": "just bones",
   "siteTitle": "JUST BONES OFFICIAL WEB PAGE",
   "siteUrl": "https://justbonez.com",
-  "description": "Official website of just bones.",
+
+  "_underConstruction": "true = every page shows the under-construction page (edit it in site.config.js) and only the home page is listed for search engines. false = full site. Run update-seo.ps1 after changing.",
+  "underConstruction": true,
+  "description": "just bones is a three piece rock band from philly. find us online:",
 
   "_shareImage": "Picture shown in link previews (texts, Discord, Facebook, etc.)",
   "shareImage": "assets/images/justbones_ep_cover-600.jpg",
-  "shareImageAlt": "just bones 1 EP cover art",
+  "shareImageAlt": "just bones artwork",
   "favicon": "assets/icons/bone.svg",
 
   "email": "contact@justbonez.com",
@@ -22,11 +25,12 @@
     { "label": "YouTube", "url": "https://www.youtube.com/@just_bones_rulez", "icon": "assets/icons/youtube.svg" }
   ],
 
-  "_pages": "Each page file and its browser-tab title (shown as \"Music · <siteTitle>\"). Blank title = just the siteTitle.",
+  "_pages": "Each page file and its browser-tab title (shown as \"Music · <siteTitle>\"). Blank title = just the siteTitle. noindex = keep it out of search results and the sitemap.",
   "pages": [
     { "file": "index.html", "title": "" },
     { "file": "music.html", "title": "Music" },
     { "file": "live.html", "title": "Live" },
-    { "file": "contact.html", "title": "Contact" }
+    { "file": "contact.html", "title": "Contact" },
+    { "file": "404.html", "title": "Page Not Found", "noindex": true }
   ]
 }

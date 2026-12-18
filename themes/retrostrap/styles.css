@@ -50,3 +50,19 @@
   margin-inline-end: 4px;
   image-rendering: pixelated;
 }
+
+.jb-construction-image {
+  display: block;
+  margin-block: 8px;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  image-rendering: pixelated;
+}
+
+.jb-social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

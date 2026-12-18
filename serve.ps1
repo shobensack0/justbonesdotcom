@@ -33,7 +33,15 @@ try {
         $res.ContentLength64 = $bytes.Length
         $res.OutputStream.Write($bytes, 0, $bytes.Length)
       } else {
+        # Like GitHub Pages: missing addresses get 404.html with a 404 status
         $res.StatusCode = 404
+        $notFound = Join-Path $root '404.html'
+        if (Test-Path -LiteralPath $notFound) {
+          $bytes = [IO.File]::ReadAllBytes($notFound)
+          $res.ContentType = $mime['.html']
+          $res.ContentLength64 = $bytes.Length
+          $res.OutputStream.Write($bytes, 0, $bytes.Length)
+        }
       }
     } catch {
       Write-Warning $_
