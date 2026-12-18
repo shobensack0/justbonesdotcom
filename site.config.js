@@ -9,23 +9,30 @@
 //  Each string in a `body` list is its own paragraph.
 // ============================================================================
 
-const BANDCAMP = "https://test.bandcamp.com";
+// The band name, used in the footer, About text, and link-preview description.
+const BAND_NAME = "just bones";
+
+// The big header text and the browser tab title.
+const SITE_TITLE = "JUST BONES OFFICIAL WEB PAGE";
+
+const BANDCAMP = "https://justbonez.bandcamp.com";
 
 export default {
   // Which folder in /themes renders the site. Override with ?theme=<name>.
   theme: "retrostrap",
 
   band: {
-    name: "just bones.",
-    tagline: "", // optional line under the band name ("" = hidden)
+    name: BAND_NAME,
+    headline: SITE_TITLE, // big text at the top of every page
+    tagline: "", // optional line under the headline ("" = hidden)
     logo: "assets/images/logo.svg",
     favicon: "assets/icons/bone.svg",
   },
 
   // Browser tab title and link-preview description
   meta: {
-    title: "just bones.",
-    description: "Official website of just bones.",
+    title: SITE_TITLE,
+    description: `Official website of ${BAND_NAME}.`,
   },
 
   // Options for each theme. Themes ignore options that aren't theirs.
@@ -64,6 +71,8 @@ export default {
 
       // Big header text style: rainbow | fire | ice | toxic | plain
       titleStyle: "rainbow",
+      // Shrink the big header text so it always fits on one line
+      fitHeadline: true,
       // Scrolling text under the header ("" to hide)
       marquee: "new EP out now ~ thanks for stopping by",
       // Show the "today's look: ___ [shuffle]" line in the footer
@@ -105,7 +114,7 @@ export default {
           type: "text",
           title: "About",
           body: [
-            "**just bones.** is a band from philly.",
+            `**${BAND_NAME}** is a band from philly.`,
           ],
         },
       ],
@@ -173,17 +182,19 @@ export default {
     },
   },
 
-  // Shown in the footer on every page (and used by the contact form)
+  // Shown in the footer on every page (and used by the contact form).
+  // `icon` is optional: a small image shown before the link (16x16 works best).
   contact: {
-    email: "contact@justbones.com",
+    email: "contact@justbonez.com",
     links: [
-      { label: "Bandcamp", url: BANDCAMP },
-      { label: "Instagram", url: "https://instagram.com" },
-      { label: "YouTube", url: "https://youtube.com" },
+      { label: "Bandcamp", url: BANDCAMP, icon: "assets/icons/bandcamp.svg" },
+      { label: "Instagram", url: "https://www.instagram.com/just.bones.rulez", icon: "assets/icons/instagram.svg" },
+      { label: "TikTok", url: "https://www.tiktok.com/@just.bones.rulez", icon: "assets/icons/tiktok.svg" },
+      { label: "YouTube", url: "https://www.youtube.com/@just_bones_rulez", icon: "assets/icons/youtube.svg" },
     ],
   },
 
   footer: {
-    copyright: "© just bones. 2026",
+    copyright: `© ${BAND_NAME} 2026`,
   },
 };

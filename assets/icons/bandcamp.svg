@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+  <!-- blue square with a white slanted bar -->
+  <rect x="1" y="1" width="14" height="14" fill="#0099CC"/>
+  <rect x="0" y="2" width="16" height="12" fill="#0099CC"/>
+  <rect x="2" y="0" width="12" height="16" fill="#0099CC"/>
+  <rect x="1" y="14" width="14" height="1" fill="#006699"/>
+  <g fill="#FFFFFF">
+    <rect x="7" y="5" width="6" height="2"/>
+    <rect x="5" y="7" width="6" height="2"/>
+    <rect x="3" y="9" width="6" height="2"/>
+  </g>
+</svg>

@@ -40,6 +40,7 @@ export async function render(root, config, pageId) {
   ]);
 
   root.innerHTML = layout(config, opts, look, pageId);
+  if (opts.fitHeadline !== false) fitOnOneLine(root.querySelector("header h1"));
 
   root.querySelector("[data-shuffle]")?.addEventListener("click", () => {
     storage(() => sessionStorage.removeItem(SESSION_LOOK_KEY));
@@ -54,6 +55,26 @@ export async function render(root, config, pageId) {
   await loadScript("retrostrap.min.js");
   await loadScript("retrostrap-toybox.min.js");
   window.Retrostrap?.init();
+}
+
+// Shrinks the headline through retrostrap's allowed sizes (48 → 32 → 24 → 18 → 16px)
+// until it fits on one line. Each look has a different font and width, so this is
+// measured rather than hard-coded. If even 16px is too wide, it wraps instead.
+function fitOnOneLine(el) {
+  if (!el) return;
+  const sizes = ["rs-font-7", "rs-font-6", "rs-font-5", "rs-font-4", "rs-font-3"];
+  const fit = () => {
+    el.style.whiteSpace = "nowrap";
+    const fits = sizes.some((size) => {
+      el.classList.remove(...sizes);
+      el.classList.add(size);
+      return el.scrollWidth <= el.clientWidth;
+    });
+    if (!fits) el.style.whiteSpace = "";
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener("resize", fit);
 }
 
 function pickLook(opts) {
@@ -89,7 +110,7 @@ function layout(config, opts, look, pageId) {
     <div class="rs-page rs-container">
       <header id="top" class="rs-center">
         ${config.band.logo ? `<img class="jb-logo" src="${esc(config.band.logo)}" alt="">` : ""}
-        <h1 class="rs-font-7 ${titleClass(opts.titleStyle)}">${esc(config.band.name)}</h1>
+        <h1 class="rs-font-7 ${titleClass(opts.titleStyle)}">${esc(config.band.headline || config.band.name)}</h1>
         ${config.band.tagline ? `<p class="rs-font-4">~ ${esc(config.band.tagline)} ~</p>` : ""}
         ${opts.marquee ? `
           <div class="rs-marquee" data-rs-marquee-speed="normal">
@@ -136,7 +157,8 @@ function footer(config, opts, look) {
           <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>` : ""}
       ${contact.links?.length ? `
         <p>${contact.links.map((l) =>
-          `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" | ")}</p>` : ""}
+          `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${l.icon
+            ? `<img class="jb-link-icon" src="${esc(l.icon)}" alt="" width="16" height="16">` : ""}${esc(l.label)}</a>`).join(" | ")}</p>` : ""}
       ${config.footer?.copyright ? `<p>${esc(config.footer.copyright)}</p>` : ""}
       ${hitCounter(opts.hitCounter)}
       ${opts.showShuffle ? `

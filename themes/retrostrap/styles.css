@@ -44,3 +44,9 @@
 .jb-inline-icon {
   vertical-align: middle;
 }
+
+.jb-link-icon {
+  vertical-align: middle;
+  margin-inline-end: 4px;
+  image-rendering: pixelated;
+}
