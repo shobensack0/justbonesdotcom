@@ -152,7 +152,8 @@ function navbar(config, pageId) {
 function footer(config, opts, look) {
   const contact = config.contact ?? {};
   return `
-    <footer class="rs-footer">
+    <!-- data-nosnippet: links still count, but Google will not quote this text -->
+    <div data-nosnippet><footer class="rs-footer">
       ${contact.email ? `
         <p><img class="jb-inline-icon" src="${CDN}/assets/icon-mail.png" alt="" width="16" height="16">
           <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>` : ""}
@@ -171,7 +172,7 @@ function footer(config, opts, look) {
         </a>
       </div>
       <p><a class="rs-top" href="#top">^ Top</a></p>
-    </footer>`;
+    </footer></div>`;
 }
 
 // Retrostrap's odometer in "static" mode: shows a fixed number, counts nothing.

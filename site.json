@@ -7,12 +7,14 @@
 
   "_underConstruction": "true = every page shows the under-construction page (edit it in site.config.js) and only the home page is listed for search engines. false = full site. Run update-seo.ps1 after changing.",
   "underConstruction": true,
-  "description": "just bones is a three piece rock band from philly. find us online:",
+  "description": "just bones is a three piece rock band from philly. Find us on Bandcamp, Instagram, TikTok and YouTube, or join the mailing list.",
 
   "_shareImage": "Picture shown in link previews (texts, Discord, Facebook, etc.)",
   "shareImage": "assets/images/justbones_ep_cover-600.jpg",
   "shareImageAlt": "just bones artwork",
+  "_favicon": "Browser-tab icon. faviconPng is the fallback for search engines and older browsers (square, at least 48x48). Also replace favicon.ico in the site root if you change these.",
   "favicon": "assets/icons/bone.svg",
+  "faviconPng": "assets/icons/bone-192.png",
 
   "email": "contact@justbonez.com",
   "bandcamp": "https://justbonez.bandcamp.com",
